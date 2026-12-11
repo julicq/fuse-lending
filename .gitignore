@@ -1,0 +1,8 @@
+fuse-data/
+node_modules/
+*.loan-*.epub
+sample.epub
+.fuse-secret
+.fuse-admin-token
+.claude/
+.DS_Store

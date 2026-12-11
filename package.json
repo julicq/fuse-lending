@@ -1,0 +1,18 @@
+{
+  "name": "fuse-lending",
+  "version": "1.0.0",
+  "description": "Lend an EPUB for a fixed time. When the loan ends, the key is destroyed and the book burns.",
+  "type": "module",
+  "bin": {
+    "fuse": "bin/fuse.js"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "start": "node bin/fuse.js serve",
+    "openapi": "node scripts/write-openapi.js"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuse</title>
+  <link rel="stylesheet" href="/reader.css">
+  <script type="module" src="/reader.js"></script>
+</head>
+<body>
+  <main id="pick" class="screen">
+    <div class="sheet">
+      <h1>Fuse</h1>
+      <p>Open a borrowed book. You can read it until its loan runs out.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".epub,application/epub+zip">
+        <span class="drop-main">Choose a loan file</span>
+        <span class="drop-sub">or drop it here</span>
+      </label>
+      <p class="err" id="pick-err" role="alert"></p>
+    </div>
+  </main>
+
+  <main id="brief" class="screen" hidden>
+    <div class="sheet">
+      <p class="lede">Your assignment, should you choose to accept it:</p>
+      <h1 id="brief-title"></h1>
+      <p id="brief-terms"></p>
+      <p id="brief-device" class="fine"></p>
+      <p class="fine">When time runs out, this book's key is destroyed. This file and every copy of it become unreadable, here and in any other reader.</p>
+      <div class="actions">
+        <button id="accept" class="primary">Accept and open</button>
+        <button id="decline">Not now</button>
+      </div>
+      <p class="err" id="brief-err" role="alert"></p>
+    </div>
+  </main>
+
+  <div id="reader" hidden>
+    <header class="bar">
+      <span id="r-title" class="r-title"></span>
+      <span id="r-clock" class="r-clock" title="Time left on this loan"></span>
+      <button id="r-return" class="quiet">Return now</button>
+    </header>
+    <div class="fuse" aria-hidden="true"><div id="fuse-cord" class="cord"><span class="spark"></span></div></div>
+    <iframe id="page" sandbox="allow-same-origin" title="Book page"></iframe>
+    <nav class="pager" aria-label="Chapters">
+      <button id="prev" class="quiet">Previous</button>
+      <select id="toc" aria-label="Go to chapter"></select>
+      <button id="next" class="quiet">Next</button>
+    </nav>
+  </div>
+
+  <div id="warning" class="warning" role="alert" hidden>
+    <p>This book will self-destruct in <span id="warn-n">5</span> <span id="warn-unit">seconds</span>.</p>
+  </div>
+
+  <div id="slow" class="warning slow" role="status" hidden>
+    <p>You're opening chapters faster than this loan allows. The next one unlocks in <span id="slow-n"></span>.</p>
+  </div>
+
+  <canvas id="fire" class="fire" hidden></canvas>
+
+  <main id="ash" class="screen ash" hidden>
+    <div class="sheet">
+      <h1>This book has burned.</h1>
+      <p id="ash-detail"></p>
+      <p class="fine">To read it again, borrow a new copy.</p>
+      <div class="actions"><button id="again">Open another book</button></div>
+    </div>
+  </main>
+</body>
+</html>
