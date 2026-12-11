@@ -1,7 +1,7 @@
 {
   "name": "fuse-lending",
   "version": "1.0.0",
-  "description": "Lend an EPUB for a fixed time. When the loan ends, the key is destroyed and the book burns.",
+  "description": "Lend an EPUB like a library book. When the loan ends, the key is destroyed and the book burns.",
   "type": "module",
   "bin": {
     "fuse": "bin/fuse.js"
@@ -14,5 +14,25 @@
   "engines": {
     "node": ">=20.15"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "author": "Julian Pavlov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/julicq/fuse-lending.git"
+  },
+  "homepage": "https://github.com/julicq/fuse-lending#readme",
+  "bugs": {
+    "url": "https://github.com/julicq/fuse-lending/issues"
+  },
+  "keywords": [
+    "epub",
+    "ebook",
+    "drm",
+    "lending",
+    "library",
+    "watermark",
+    "webcrypto",
+    "self-destruct",
+    "openapi"
+  ]
 }
